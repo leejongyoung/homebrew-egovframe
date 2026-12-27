@@ -1,15 +1,15 @@
 # Maintenance / 유지 관리
 
-This document is fork-only. `scripts/open_upstream_pr.sh` excludes the fork's maintenance, PR preparation, mirror-sync and submission tooling, and removes `work-only` blocks from shared documents/workflows. Shared documentation, CI and cask/release tools are included.
-이 문서는 이 저장소 전용입니다. 공식 저장소 제출 시 유지 관리·PR 준비 문서와 미러 동기화·제출 도구 및 `work-only` 블록만 제외합니다. 공용 문서·CI·Cask/Release 도구는 포함합니다.
+This document is fork-only. Casks, publishing, maintenance and submission tooling stay on `work`.
+이 문서와 Cask·배포·유지 관리·제출 도구는 `work`에만 둡니다.
 
 ## Branches / 브랜치
 
 - `main` mirrors upstream [eGovFramework/homebrew-egovframe](https://github.com/eGovFramework/homebrew-egovframe). The daily [sync-upstream.yml](workflows/sync-upstream.yml) fast-forwards it and opens a `main` → `work` PR when upstream commits are missing from `work`. It never force-pushes.
 - `work` is the default and development branch. CI, automation, community documents and badges live here.
-- `upstream-submit` contains only the upstream-ready commits based on upstream `main` (shared casks and shared README changes, never fork-only files). When `work` pushes pass CI and no upstream PR is currently open from `upstream-submit`, CI updates `upstream-submit` automatically. `upstream-submit-*` branches are disposable snapshots made by the preparation script; the hyphen avoids a Git ref-name collision with the fixed branch.
+- `upstream-submit` and `upstream-submit-*` are isolated submission heads. CI does not rewrite them or `work`.
 
-`main`은 공식 저장소 미러이며 일일 동기화는 fast-forward만 합니다. 개발·자동화는 기본 브랜치 `work`, 선택한 변경의 공식 저장소 제출은 `upstream-submit`에서 합니다. `work`의 CI가 통과하고 열린 upstream PR이 없으면 `upstream-submit`도 자동으로 갱신됩니다.
+`main`은 원본 미러입니다. `work`에서 검토한 PR만 선택해 새 제출 브랜치를 만들며, 기존 제출본과 `work`는 자동으로 갱신하지 않습니다.
 
 ## New releases / 새 버전 감지
 
@@ -41,12 +41,11 @@ gh workflow run release.yml -f dry_run=true
 ## Submitting upstream / 공식 저장소 PR
 
 ```bash
-scripts/open_upstream_pr.sh --dry-run
-scripts/open_upstream_pr.sh --update-branch upstream-submit -m "feat(casks): sync eGovFrame IDE 5.0.2 and installation guides"
+scripts/open_upstream_pr.sh work main --pr "$PR" --issue "$ISSUE" --title "$TITLE"
 ```
 
-The script excludes fork-only files and blocks and preserves shared documentation, badges and explicit language links, including the nested code-signing guides. The `latest-badge` delimiters remain because the cask updater uses them. Review the printed diff before submitting. See [CONTRIBUTING.md](CONTRIBUTING.md).
-스크립트는 저장소 전용 파일·블록만 제외하고 공용 문서·배지·언어별 원본 링크와 중첩된 코드 서명 가이드를 포함합니다. `latest-badge` 주석은 Cask 갱신에 필요하므로 유지합니다. 제출 전 diff를 확인하세요.
+Preview selected merged PRs first. Only add `--publish` after inspecting the diff. Never publish a tap-wide snapshot. `scripts/preview_tap.sh --dry-run` is a local diagnostic for the historical tap transformations; it cannot push or submit.
+병합된 포크 PR을 선택해 미리 보고, 검토 후에만 `--publish`를 추가합니다. 전체 tap 변환 결과는 로컬 비교 전용입니다.
 
 Submission READMEs preserve the existing workflow badge image URLs, appearance and result links from `work`. Those badges report this fork's actual GitHub Actions runs; they are not claims about runs in the official repository. Do not rewrite their URLs to upstream or replace them with a different badge style.
 제출본에서도 `work`의 기존 배지 이미지·스타일·실행 결과 링크를 그대로 유지합니다. CI·Update casks 배지는 이 포크의 실제 실행 상태이며 공식 저장소의 실행 결과라는 뜻은 아닙니다. URL을 공식 저장소로 치환하거나 새로운 배지 스타일로 바꾸지 않습니다.
@@ -65,11 +64,8 @@ Submission READMEs preserve the existing workflow badge image URLs, appearance a
 - PR title and verified body: [UPSTREAM_PR.md](UPSTREAM_PR.md). This document is fork-only and is not part of the submission branch.
 - Exact snapshot verification: all-platform `brew readall`, `Homebrew/OSDependsOn`, and audit passed. Full style passed for six casks; the existing `egovframedev@4.2.1` legacy `postflight` limitation is disclosed in the PR body. No IDE install/uninstall was performed.
 
-Submitted as upstream PR [#6](https://github.com/eGovFramework/homebrew-egovframe/pull/6). While that PR is open, automatic updates to `upstream-submit` are skipped so the open PR is not overwritten.
-공식 저장소 PR [#6](https://github.com/eGovFramework/homebrew-egovframe/pull/6)로 제출했습니다. 이 PR이 열려 있는 동안에는 `upstream-submit` 자동 덮어쓰기를 건너뜁니다.
-
-The multilingual code-signing guide reorganization, documentation-sync fixes and original workflow badges are included when explicitly refreshing `upstream-submit`. Automatic updates still stop while PR #6 is open. Only after the user requests an update, `UPSTREAM_OPEN_PR= scripts/open_upstream_pr.sh --update-branch upstream-submit -m "<title>"` deliberately refreshes the existing submission using force-with-lease.
-다국어 코드 서명 가이드·문서 동기화 수정·기존 워크플로 배지는 명시적인 제출본 갱신 시 함께 포함합니다. PR #6이 열려 있는 동안 자동 갱신을 막는 방침은 유지하며, 사용자 요청이 있을 때만 위 명령으로 기존 제출본을 갱신합니다.
+Submitted as upstream PR [#6](https://github.com/eGovFramework/homebrew-egovframe/pull/6). The earlier automatic refresh and force-push procedure has been retired.
+공식 PR #6에 연결된 브랜치를 덮어쓰지 않습니다.
 
 The original workflow badges are retained; the replacement local SVG assets were removed at the user's request. No new PR, app install, signing or notarization was performed.
 사용자 요청대로 기존 워크플로 배지를 유지하고 대체용 로컬 SVG를 제거했습니다. 별도 PR 생성이나 앱 설치·서명·공증은 하지 않았습니다.

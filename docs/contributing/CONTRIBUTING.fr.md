@@ -14,7 +14,7 @@
 | --- | --- |
 | `main` | Miroir exact de [eGovFramework/homebrew-egovframe](https://github.com/eGovFramework/homebrew-egovframe). Synchronisée chaque jour ; n'y faites jamais de commit. |
 | `work` | Branche par défaut. Les modifications propres à ce fork : CI, automatisation, documentation et corrections de casks. Ouvrez vos pull requests vers cette branche. |
-| `upstream-submit` | Commit prêt pour le dépôt officiel, basé sur son `main` ; mis à jour automatiquement lorsque la CI de `work` réussit et qu'aucune PR n'est ouverte vers le dépôt officiel. |
+| `upstream-submit` | Une soumission basée sur `main` officiel, jamais remplacée par la CI. |
 | `upstream-submit-*` | Instantanés jetables créés par `scripts/open_upstream_pr.sh` ; distincts de la branche de soumission fixe. |
 
 `main` est un miroir du dépôt officiel : ne faites pas de commit directement dessus. Envoyez vos modifications vers la branche par défaut, `work`.
@@ -44,11 +44,10 @@ La CI (`ci.yml`) exécute les tests ainsi que `scripts/check_tap.sh` (`brew read
 <!-- work-only:start -->
 ## Envoyer des modifications au dépôt officiel
 
-Utilisez le script plutôt que de pousser `work` lui-même. Il construit un seul commit propre au-dessus de la branche du dépôt officiel à partir des différences entre celui-ci et `work`, et laisse de côté les fichiers propres au fork (`.github/MAINTENANCE.md`, `.github/UPSTREAM_PR.md`, `.github/workflows/sync-upstream.yml`, `scripts/open_upstream_pr.sh`, `tests/test_open_upstream_pr.py` et les blocs marqués `work-only`) :
+Sélectionnez les PR fusionnées dans le fork. Vérifiez les changements avant d’ajouter `--publish`.
 
 ```bash
-scripts/open_upstream_pr.sh --dry-run                        # ce qui serait envoyé
-scripts/open_upstream_pr.sh -m "fix(casks): use depends_on :macos" --only Casks
+scripts/open_upstream_pr.sh work main --pr "$PR" --issue "$ISSUE" --title "$TITLE"
 ```
 <!-- work-only:end -->
 

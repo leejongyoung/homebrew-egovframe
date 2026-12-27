@@ -14,7 +14,7 @@
 | --- | --- |
 | `main` | Exact mirror of [eGovFramework/homebrew-egovframe](https://github.com/eGovFramework/homebrew-egovframe). Synced daily, never commit here. |
 | `work` | Default branch. This fork's own changes: CI, automation, docs, and cask fixes. Open pull requests against it. |
-| `upstream-submit` | Upstream-ready commit based on official `main`; updated automatically after `work` CI passes when no upstream PR is open. |
+| `upstream-submit` | One reviewed submission based on official `main`. CI never overwrites it. |
 | `upstream-submit-*` | Disposable snapshots made by `scripts/open_upstream_pr.sh`; separate from the fixed submission branch. |
 
 `main` is a mirror of the official repository, so do not commit to it directly. Send changes to the default branch, `work`.
@@ -44,11 +44,10 @@ CI (`ci.yml`) runs the tests plus `scripts/check_tap.sh` (`brew readall`, `brew 
 <!-- work-only:start -->
 ## Sending something to the official repository
 
-Use the script instead of pushing `work` itself. It builds one clean commit on top of upstream's branch from the differences between upstream and `work`, and leaves out fork-only files (`.github/MAINTENANCE.md`, `.github/UPSTREAM_PR.md`, `.github/workflows/sync-upstream.yml`, `scripts/open_upstream_pr.sh`, `tests/test_open_upstream_pr.py`, and blocks marked `work-only`):
+Select merged fork PRs. Inspect the preview before adding `--publish`.
 
 ```bash
-scripts/open_upstream_pr.sh --dry-run                        # what would be sent
-scripts/open_upstream_pr.sh -m "fix(casks): use depends_on :macos" --only Casks
+scripts/open_upstream_pr.sh work main --pr "$PR" --issue "$ISSUE" --title "$TITLE"
 ```
 <!-- work-only:end -->
 

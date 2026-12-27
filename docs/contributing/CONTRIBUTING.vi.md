@@ -14,7 +14,7 @@
 | --- | --- |
 | `main` | Bản sao chính xác của [eGovFramework/homebrew-egovframe](https://github.com/eGovFramework/homebrew-egovframe). Được đồng bộ hằng ngày, không bao giờ commit vào đây. |
 | `work` | Nhánh mặc định. Chứa các thay đổi riêng của bản fork này: CI, tự động hóa, tài liệu và sửa lỗi cask. Hãy mở pull request vào nhánh này. |
-| `upstream-submit` | Commit sẵn sàng gửi lên kho chính thức, dựa trên `main` chính thức; tự động cập nhật sau khi CI của `work` thành công và không có PR nào đang mở tới kho chính thức. |
+| `upstream-submit` | Bản gửi dựa trên `main` chính thức. CI không ghi đè lên nhánh này. |
 | `upstream-submit-*` | Các bản chụp dùng một lần do `scripts/open_upstream_pr.sh` tạo ra; tách biệt với nhánh gửi cố định. |
 
 `main` là bản sao của kho chính thức nên không commit trực tiếp vào đó. Hãy gửi thay đổi vào nhánh mặc định `work`.
@@ -44,11 +44,10 @@ CI (`ci.yml`) chạy các kiểm thử cùng với `scripts/check_tap.sh` (`brew
 <!-- work-only:start -->
 ## Gửi thay đổi lên kho chính thức
 
-Hãy dùng script thay vì đẩy trực tiếp `work`. Script tạo một commit sạch trên nhánh của kho chính thức từ phần khác biệt giữa kho chính thức và `work`, đồng thời bỏ qua các tệp chỉ dành cho fork (`.github/MAINTENANCE.md`, `.github/UPSTREAM_PR.md`, `.github/workflows/sync-upstream.yml`, `scripts/open_upstream_pr.sh`, `tests/test_open_upstream_pr.py` và các khối đánh dấu `work-only`):
+Chọn các PR đã hợp nhất vào fork. Kiểm tra bản xem trước rồi mới thêm `--publish`.
 
 ```bash
-scripts/open_upstream_pr.sh --dry-run                        # xem trước nội dung sẽ gửi
-scripts/open_upstream_pr.sh -m "fix(casks): use depends_on :macos" --only Casks
+scripts/open_upstream_pr.sh work main --pr "$PR" --issue "$ISSUE" --title "$TITLE"
 ```
 <!-- work-only:end -->
 
