@@ -51,7 +51,13 @@ The script excludes fork-only files and blocks and preserves shared documentatio
 Submission READMEs preserve the existing workflow badge image URLs, appearance and result links from `work`. Those badges report this fork's actual GitHub Actions runs; they are not claims about runs in the official repository. Do not rewrite their URLs to upstream or replace them with a different badge style.
 제출본에서도 `work`의 기존 배지 이미지·스타일·실행 결과 링크를 그대로 유지합니다. CI·Update casks 배지는 이 포크의 실제 실행 상태이며 공식 저장소의 실행 결과라는 뜻은 아닙니다. URL을 공식 저장소로 치환하거나 새로운 배지 스타일로 바꾸지 않습니다.
 
-### Prepared submission / 제출 준비 (2026-10-24)
+### Current submission / 현재 제출 범위
+
+[Issue #7](https://github.com/leejongyoung/homebrew-egovframe/issues/7) tracks the revised [upstream PR #6](https://github.com/eGovFramework/homebrew-egovframe/pull/6). After [upstream archived its casks](https://github.com/eGovFramework/homebrew-egovframe/commit/82f8d8ff2622e5b4fbd5ec4b969ff258ab24548e), the submission switched to the [central Homebrew cask](https://formulae.brew.sh/cask/egovframedev), localized documentation and read-only documentation checks. The archived casks and release automation remain on `work` only.
+
+공식 PR #6은 문서와 검증만 대상으로 합니다. `work` 전체를 다시 제출하면 아카이빙된 Cask와 배포 워크플로가 되살아납니다. 이 PR에는 아래의 과거 일괄 갱신 명령을 사용하지 마세요. 후속 변경은 포크 이슈와 검토 PR에 먼저 기록하고, [제출 범위](UPSTREAM_PR.md)에 맞는 변경만 반영한 뒤 공식 PR 본문과 댓글에 검증 결과를 연결하세요.
+
+### Original submission / 최초 제출 당시 기록 (2026-10-24)
 
 - Source: `leejongyoung/homebrew-egovframe:upstream-submit`
 - Target: `eGovFramework/homebrew-egovframe:main`
