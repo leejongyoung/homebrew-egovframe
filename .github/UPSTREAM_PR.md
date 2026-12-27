@@ -1,3 +1,17 @@
+## 현재 제출 범위
+
+[포크 이슈 #7](https://github.com/leejongyoung/homebrew-egovframe/issues/7) → [공식 PR #6](https://github.com/eGovFramework/homebrew-egovframe/pull/6) · [공식 기준 82f8d8ff](https://github.com/eGovFramework/homebrew-egovframe/commit/82f8d8ff2622e5b4fbd5ec4b969ff258ab24548e) · [제출본 4157c8c2](https://github.com/leejongyoung/homebrew-egovframe/commit/4157c8c218acc013e14ee315852bd30d5ca4f319)
+
+- 공식 tap의 버전별 Cask 아카이빙에 맞춰 별도 tap 없이 `brew install --cask egovframedev`로 설치하는 방법을 안내합니다.
+- 6개 언어의 설치·서명·기여·보안 문서와 기본 문서 생성기, 읽기 전용 문서 검증 CI를 포함합니다.
+- `work`의 Cask, DMG 갱신, 릴리스 게시 및 자동 푸시 작업은 제출하지 않습니다.
+- [검증 결과](https://github.com/eGovFramework/homebrew-egovframe/pull/6#issuecomment-8112538910): 문서 테스트 17건 통과, 생성 문서 24개의 상대 링크 180개 확인. 실제 IDE 설치는 제외했습니다.
+
+아래는 아카이빙 전 최초 제안입니다. 현재 PR 본문으로 사용하지 마세요.
+
+<details>
+<summary>최초 제안 원문</summary>
+
 ## 변경 요약
 
 ### 1. Cask의 macOS 의존성 선언을 최신 Homebrew 규칙(`Homebrew/OSDependsOn`)에 맞게 수정
@@ -57,3 +71,5 @@
 - **공개(Public) 저장소 무료 제공:** GitHub 정책상 공개 저장소(`eGovFramework/homebrew-egovframe`)에서 실행되는 표준 GitHub 호스팅 러너(`ubuntu-latest`, `macos-latest`)는 **시간·분(Minutes) 제한 없이 100% 무료**이며 별도의 비용이 청구되지 않습니다.
 - **스토리지(Storage) 과금 없음:** 새 버전 감지 시 DMG 파일은 러너에서 스트리밍으로 SHA-256 해시만 계산하고 아티팩트(Artifact)나 Release 첨부파일로 업로드하지 않으므로 GitHub Actions 스토리지 용량도 소비하지 않습니다. (Release는 공식 배포 서버 URL만 안내합니다.)
 - **비공개(Private) 저장소 복제 시 참고:** 만약 저장소를 비공개(Private)로 전환하거나 비공개로 복제해 사용하는 경우에만 계정/조직의 무료 제공 분(Minutes)에서 차감되며, 이때 `macos-latest` 러너는 Linux 대비 10배 분 차감율이 적용됩니다.
+
+</details>
