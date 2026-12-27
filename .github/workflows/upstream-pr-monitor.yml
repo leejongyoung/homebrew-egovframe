@@ -1,0 +1,35 @@
+name: Monitor upstream PRs
+
+on:
+  schedule:
+    - cron: '32 17 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: upstream-pr-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'leejongyoung/homebrew-egovframe' && github.ref == 'refs/heads/work'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: leejongyoung/egovframe-docs
+          ref: 4b1a7b774dd30bb1f3203733e887090ff9a41a4a
+          sparse-checkout: |
+            /scripts/fork_github.py
+            /scripts/monitor_upstream_prs.py
+            /scripts/submission_policy.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Update fork PR monitor and audit submission heads and files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM_REPOSITORY: eGovFramework/homebrew-egovframe
+          MONITOR_ISSUE: '10'
+        run: python3 scripts/monitor_upstream_prs.py --publish

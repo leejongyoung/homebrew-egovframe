@@ -1,4 +1,4 @@
-"""Tests for scripts/open_upstream_pr.sh against local bare repos (no network, no gh)."""
+"""Historical tap preview against local bare repos (no network, no gh)."""
 import os
 import shutil
 import subprocess
@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "open_upstream_pr.sh"
+SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "preview_tap.sh"
 
 README_UPSTREAM = """# homebrew-egovframe
 
@@ -111,7 +111,7 @@ class OpenUpstreamPrTest(unittest.TestCase):
         return subprocess.run(["bash", str(SCRIPT), *args], cwd=self.repo, capture_output=True, text=True, env=env)
 
     def submission_branches(self):
-        out = git(self.repo, "branch", "--list", "upstream-submit-*").stdout
+        out = git(self.repo, "branch", "--list", "tap-preview-*").stdout
         return [l.strip().lstrip("* ") for l in out.splitlines()]
 
     def files_on(self, ref):
@@ -273,40 +273,13 @@ class OpenUpstreamPrTest(unittest.TestCase):
         self.assertEqual(self.submission_branches(), [])
         self.assertEqual((self.repo / "Casks/a.rb").read_text(), "local edit\n")
 
-    def test_update_branch_syncs_and_is_idempotent_unless_upstream_pr_is_open(self):
-        # 1. Initial sync creates and pushes origin/upstream-submit with 1 clean commit
-        res1 = self.run_script("--update-branch", "upstream-submit", "-m", "feat: sync upstream-submit",
-                               extra_env={"UPSTREAM_OPEN_PR": ""})
-        self.assertEqual(res1.returncode, 0, res1.stderr)
-        self.assertEqual(self.submission_branches(), [])
-        self.assertEqual(git(self.repo, "rev-list", "--count", "upstream/main..origin/upstream-submit").stdout.strip(), "1")
-        self.assertIn(".github/SECURITY.md", self.files_on("origin/upstream-submit"))
-        self.assertNotIn(".github/MAINTENANCE.md", self.files_on("origin/upstream-submit"))
-        first_sha = git(self.repo, "rev-parse", "origin/upstream-submit").stdout.strip()
-        # upstream-submit commit is 100% included as an ancestor of work
-        self.assertEqual(git(self.repo, "merge-base", "--is-ancestor", "origin/upstream-submit", "origin/work").returncode, 0)
-
-        # 2. Second run with no upstream-ready change (even after a fork-only edit on work) is a no-op
-        write(self.repo, ".github/MAINTENANCE.md", "fork doc change\n")
-        git(self.repo, "add", ".github/MAINTENANCE.md")
-        git(self.repo, "commit", "-qm", "docs: fork-only update")
-        git(self.repo, "push", "-q", "origin", "work")
-        res2 = self.run_script("--update-branch", "upstream-submit", "-m", "feat: sync again",
-                               extra_env={"UPSTREAM_OPEN_PR": ""})
-        self.assertEqual(res2.returncode, 0, res2.stderr)
-        self.assertIn("already up to date", res2.stdout)
-        self.assertEqual(git(self.repo, "rev-parse", "origin/upstream-submit").stdout.strip(), first_sha)
-
-        # 3. When an upstream PR is open on upstream-submit, an upstream-ready change on work does not overwrite it
-        write(self.repo, "Casks/a.rb", "a v3\n")
-        git(self.repo, "add", "Casks/a.rb")
-        git(self.repo, "commit", "-qm", "feat: bump a")
-        git(self.repo, "push", "-q", "origin", "work")
-        res3 = self.run_script("--update-branch", "upstream-submit", "-m", "feat: should skip",
-                               extra_env={"UPSTREAM_OPEN_PR": "6"})
-        self.assertEqual(res3.returncode, 0, res3.stderr)
-        self.assertIn("upstream PR #6 is already open", res3.stdout)
-        self.assertEqual(git(self.repo, "rev-parse", "origin/upstream-submit").stdout.strip(), first_sha)
+    def test_preview_cannot_publish_or_restack_work(self):
+        before = git(self.repo, "rev-parse", "origin/work").stdout
+        for args in (("--update-branch", "upstream-submit"), ()):
+            result = self.run_script(*args, "-m", "unreviewed")
+            self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(git(self.repo, "rev-parse", "origin/work").stdout, before)
+        self.assertFalse(git(self.repo, "ls-remote", "origin", "refs/heads/upstream-submit").stdout)
 
 
 if __name__ == "__main__":

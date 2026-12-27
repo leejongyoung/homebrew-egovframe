@@ -14,7 +14,7 @@
 | --- | --- |
 | `main` | نسخة طبق الأصل من [eGovFramework/homebrew-egovframe](https://github.com/eGovFramework/homebrew-egovframe). تتم مزامنته يوميًا، ولا تُجرِ أي commit فيه أبدًا. |
 | `work` | الفرع الافتراضي. يضم التغييرات الخاصة بهذا الـ fork: CI والأتمتة والوثائق وإصلاحات الـ casks. افتح طلبات السحب (pull requests) عليه. |
-| `upstream-submit` | commit جاهز للمستودع الرسمي مبني على `main` الرسمي؛ يُحدَّث تلقائيًا بعد نجاح CI لفرع `work` عندما لا يكون هناك PR مفتوح إلى المستودع الرسمي. |
+| `upstream-submit` | إرسال مبني على فرع `main` الرسمي. لا يستبدله التكامل المستمر. |
 | `upstream-submit-*` | لقطات مؤقتة ينشئها `scripts/open_upstream_pr.sh`؛ منفصلة عن فرع الإرسال الثابت. |
 
 `main` نسخة طبق الأصل من المستودع الرسمي، لذا لا تُجرِ commit عليه مباشرة. أرسل التغييرات إلى الفرع الافتراضي `work`.
@@ -44,11 +44,10 @@ brew style leejongyoung/egovframe/egovframedev-latest   # يتطلب الـ tap:
 <!-- work-only:start -->
 ## الإرسال إلى المستودع الرسمي
 
-استخدم السكربت بدلًا من دفع `work` نفسه. فهو ينشئ commit نظيفًا واحدًا فوق فرع المستودع الرسمي انطلاقًا من الفروق بينه وبين `work`، ويستبعد الملفات الخاصة بالـ fork فقط (`.github/MAINTENANCE.md` و`.github/UPSTREAM_PR.md` و`.github/workflows/sync-upstream.yml` و`scripts/open_upstream_pr.sh` و`tests/test_open_upstream_pr.py` والكتل الموسومة بـ `work-only`):
+اختر طلبات الدمج التي دُمجت في النسخة المتفرعة. راجع التغييرات قبل إضافة `--publish`.
 
 ```bash
-scripts/open_upstream_pr.sh --dry-run                        # ما الذي سيُرسل
-scripts/open_upstream_pr.sh -m "fix(casks): use depends_on :macos" --only Casks
+scripts/open_upstream_pr.sh work main --pr "$PR" --issue "$ISSUE" --title "$TITLE"
 ```
 <!-- work-only:end -->
 
