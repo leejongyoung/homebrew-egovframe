@@ -9,22 +9,15 @@
 
 ## Before you open a pull request
 
+Edit the localized sources in `docs/`, not the generated files. `docs/config.yml` selects the default language. From the repository root, regenerate the four entrypoints and run the checks with Python 3.10 or later:
+
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python3 -m pip install PyYAML==6.0.3
-python3 -m unittest discover -s tests -v   # script tests
-brew style egovframework/egovframe/egovframedev-latest   # needs the tap: brew tap egovframework/egovframe
+python3 scripts/sync_readme.py
+python3 -m unittest discover -s tests -v
 ```
-
-CI (`ci.yml`) runs the tests plus `scripts/check_tap.sh` (`brew readall`, `brew style` and `brew audit`). Run the commands from the repository root; the script tests need PyYAML, which CI installs the same way.
-
-- Commit messages follow the style already used upstream: `feat(casks): add egovframedev@X.Y.Z`, `fix(casks): …`, `docs(readme): …`, `ci: …`.
-- Do not edit the SHA-256 of a cask by hand. New versions come from `scripts/update_casks.py` (the `Update casks` workflow); to re-check an existing hash run `gh workflow run update-casks.yml -f verify=<version>`.
-- One cask per minor series: when `5.0.3` is added, `5.0.2` is removed (same convention as upstream).
-
-## GitHub Actions & Billing
-
-- **Free on public repositories:** Standard GitHub-hosted runners (`ubuntu-latest`, `macos-latest`) are **free without minute limits on public repositories** under GitHub's billing policy. DMGs are hashed in-stream during `update-casks.yml` and are never uploaded as Actions artifacts or Release assets, so no Actions storage quota is consumed either.
-- Minutes are deducted from your account's free allowance only if you copy the repository into a private repository and run it there.
 
 ## Security
 

@@ -9,22 +9,15 @@
 
 ## Avant d'ouvrir une pull request
 
+Modifiez les sources de chaque langue dans `docs/`, pas les fichiers générés. `docs/config.yml` définit la langue par défaut. À la racine du dépôt, régénérez les quatre documents et lancez les tests avec Python 3.10 ou une version ultérieure :
+
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python3 -m pip install PyYAML==6.0.3
-python3 -m unittest discover -s tests -v   # tests des scripts
-brew style egovframework/egovframe/egovframedev-latest   # nécessite le tap : brew tap egovframework/egovframe
+python3 scripts/sync_readme.py
+python3 -m unittest discover -s tests -v
 ```
-
-La CI (`ci.yml`) exécute les tests ainsi que `scripts/check_tap.sh` (`brew readall`, `brew style` et `brew audit`). Lancez les commandes depuis la racine du dépôt ; les tests des scripts ont besoin de PyYAML, que la CI installe de la même façon.
-
-- Les messages de commit suivent le style déjà utilisé dans le dépôt officiel : `feat(casks): add egovframedev@X.Y.Z`, `fix(casks): …`, `docs(readme): …`, `ci: …`.
-- Ne modifiez pas à la main le SHA-256 d'un cask. Les nouvelles versions proviennent de `scripts/update_casks.py` (le workflow `Update casks`) ; pour revérifier un hash existant, exécutez `gh workflow run update-casks.yml -f verify=<version>`.
-- Un seul cask par série mineure : lorsque `5.0.3` est ajouté, `5.0.2` est supprimé (même convention que le dépôt officiel).
-
-## GitHub Actions et facturation
-
-- **Gratuit sur les dépôts publics :** selon la politique de facturation de GitHub, les runners standard hébergés par GitHub (`ubuntu-latest`, `macos-latest`) sont **gratuits et sans limite de minutes sur les dépôts publics**. Les DMG sont hachés au fil du flux pendant `update-casks.yml` et ne sont jamais téléversés comme artefacts Actions ni comme ressources de Release ; aucun quota de stockage Actions n'est donc consommé.
-- Les minutes ne sont décomptées du quota gratuit de votre compte que si vous copiez le dépôt vers un dépôt privé et l'y exécutez.
 
 ## Sécurité
 

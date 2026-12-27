@@ -1,11 +1,13 @@
 """Regression tests for configured root-document generation and relative links."""
 import contextlib
 import io
+import re
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
@@ -96,6 +98,30 @@ class RebaseTest(unittest.TestCase):
     def test_nested_badge_links_rebase_only_the_destination_that_is_relative(self):
         line = "[![x](../img/a.svg)](README.md)"
         self.assertEqual(sr.rebase_links(line, "docs"), "[![x](img/a.svg)](docs/README.md)")
+
+
+class DocumentationTest(unittest.TestCase):
+    def test_published_documents_match_localized_sources(self):
+        config = sr.load_config(REPO)
+        for group, path in sr.ENTRIES.items():
+            with self.subTest(path=path):
+                self.assertEqual((REPO / path).read_text(encoding="utf-8"),
+                                 sr.render_entry(REPO, config, group),
+                                 "Regenerate the entrypoints with python3 scripts/sync_readme.py")
+
+    def test_localized_documents_and_their_relative_links_exist(self):
+        config = sr.load_config(REPO)
+        for group in sr.ENTRIES:
+            self.assertEqual(set(config[group]), set(config["languages"]))
+            for source in config[group].values():
+                with self.subTest(source=source):
+                    document = REPO / source
+                    for target in re.findall(r"\]\(([^)\s]+)", document.read_text(encoding="utf-8")):
+                        path = urlsplit(target)
+                        if path.scheme or path.netloc or not path.path:
+                            continue
+                        base = REPO if path.path.startswith("/") else document.parent
+                        self.assertTrue((base / path.path.lstrip("/")).exists(), target)
 
 
 class SyncTest(unittest.TestCase):

@@ -9,22 +9,15 @@
 
 ## Antes de abrir un pull request
 
+Edita los originales de cada idioma en `docs/`, no los archivos generados. `docs/config.yml` define el idioma predeterminado. Desde la raíz del repositorio, regenera los cuatro documentos y ejecuta las pruebas con Python 3.10 o posterior:
+
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python3 -m pip install PyYAML==6.0.3
-python3 -m unittest discover -s tests -v   # pruebas de los scripts
-brew style egovframework/egovframe/egovframedev-latest   # requiere el tap: brew tap egovframework/egovframe
+python3 scripts/sync_readme.py
+python3 -m unittest discover -s tests -v
 ```
-
-El CI (`ci.yml`) ejecuta las pruebas y además `scripts/check_tap.sh` (`brew readall`, `brew style` y `brew audit`). Ejecuta los comandos desde la raíz del repositorio; las pruebas de los scripts necesitan PyYAML, que el CI instala del mismo modo.
-
-- Los mensajes de commit siguen el estilo que ya se usa en el repositorio oficial: `feat(casks): add egovframedev@X.Y.Z`, `fix(casks): …`, `docs(readme): …`, `ci: …`.
-- No edites a mano el SHA-256 de un cask. Las versiones nuevas salen de `scripts/update_casks.py` (el flujo de trabajo `Update casks`); para volver a comprobar un hash existente ejecuta `gh workflow run update-casks.yml -f verify=<version>`.
-- Un cask por serie menor: al añadir `5.0.3` se elimina `5.0.2` (misma convención que en el repositorio oficial).
-
-## GitHub Actions y facturación
-
-- **Gratis en repositorios públicos:** según la política de facturación de GitHub, los runners estándar alojados por GitHub (`ubuntu-latest`, `macos-latest`) son **gratuitos y sin límite de minutos en repositorios públicos**. Los DMG se procesan para calcular su hash en flujo durante `update-casks.yml` y nunca se suben como artefactos de Actions ni como recursos de Release, por lo que tampoco se consume cuota de almacenamiento de Actions.
-- Los minutos solo se descuentan de la cuota gratuita de tu cuenta si copias el repositorio a uno privado y lo ejecutas allí.
 
 ## Seguridad
 
