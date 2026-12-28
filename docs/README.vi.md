@@ -10,25 +10,28 @@
 [![العربية](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/ar/outline.svg)](README.ar.md)
 [![Français](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/fr/outline.svg)](README.fr.md)
 
-Cài đặt IDE eGovFrame trên macOS bằng [cask của Homebrew](https://formulae.brew.sh/cask/egovframedev). Các cask theo phiên bản trong kho này đã được lưu trữ. Bạn không cần thêm tap.
+Cài đặt IDE eGovFrame trên macOS bằng [cask của Homebrew](https://formulae.brew.sh/cask/egovframedev). Các cask trong kho này đã được lưu trữ. Bạn không cần chạy `brew tap` hay `brew trust` để cài cask từ kho chính của Homebrew.
+
+## Nếu đã cài từ tap cũ
+
+Dùng `brew list --cask --versions` để xem các cask đã cài. `egovframedev-latest` và các tên bắt đầu bằng `egovframedev@` là những cask riêng biệt. Việc nâng cấp `egovframedev` không tự chuyển chúng sang cask của kho chính. Nếu cần một phiên bản cụ thể, hãy tìm tệp DMG cho macOS phù hợp với bộ xử lý của máy trên [trang tải xuống chính thức](https://www.egovframe.go.kr/home/sub.do?menuNo=107).
 
 ## Cài đặt
 
-Sau khi cài đặt [Homebrew](https://brew.sh/), hãy chạy:
-
-```bash
-brew install --cask egovframedev
-```
-
-Để xem phiên bản hiện có và cập nhật bản đã cài bằng cask này:
+Dùng [Homebrew](https://brew.sh/) để kiểm tra phiên bản hiện có và cài cask từ kho chính:
 
 ```bash
 brew info --cask egovframedev
+brew install --cask egovframedev
+```
+
+Nếu đã cài cask từ kho chính, hãy nâng cấp thay vì cài lại:
+
+```bash
 brew upgrade --cask egovframedev
 ```
 
 - [Trang chủ chính thức của eGovFrame](https://www.egovframe.go.kr/)
-- [Tải xuống môi trường phát triển](https://www.egovframe.go.kr/home/sub.do?menuNo=40)
 - [Hướng dẫn ký mã (code signing)](code-signing-guideline/code-signing-guideline.vi.md)
 - [Đóng góp](contributing/CONTRIBUTING.vi.md)
 - [Bảo mật](security/SECURITY.vi.md)

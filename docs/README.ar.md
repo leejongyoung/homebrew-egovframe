@@ -10,25 +10,28 @@
 [![العربية](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/ar/flat.svg)](README.ar.md)
 [![Français](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/fr/outline.svg)](README.fr.md)
 
-ثبّت بيئة تطوير eGovFrame على macOS باستخدام [حزمة Homebrew](https://formulae.brew.sh/cask/egovframedev). أُرشفت الحزم الخاصة بالإصدارات في هذا المستودع، ولم تعد بحاجة إلى إضافة tap.
+ثبّت بيئة تطوير eGovFrame على macOS باستخدام [حزمة Homebrew المركزية](https://formulae.brew.sh/cask/egovframedev). أُرشفت حزم هذا المستودع. لا تحتاج إلى تشغيل `brew tap` أو `brew trust` لتثبيت الحزمة المركزية.
+
+## إذا سبق أن ثبّتّ البرنامج من المستودع القديم
+
+استخدم `brew list --cask --versions` لمعرفة الحزم المثبّتة. تُعدّ `egovframedev-latest` والحزم التي تبدأ أسماؤها بـ `egovframedev@` حزمًا مستقلة. لا تؤدي ترقية `egovframedev` إلى تحويلها تلقائيًا إلى الحزمة المركزية. إذا كنت بحاجة إلى إصدار محدّد، فابحث في [صفحة التنزيل الرسمية](https://www.egovframe.go.kr/home/sub.do?menuNo=107) عن ملف DMG لنظام macOS يناسب معالج جهازك.
 
 ## التثبيت
 
-بعد تثبيت [Homebrew](https://brew.sh/)، نفّذ الأمر التالي:
-
-```bash
-brew install --cask egovframedev
-```
-
-لعرض الإصدار المتاح وتحديث نسخة مثبّتة باستخدام هذه الحزمة:
+استخدم [Homebrew](https://brew.sh/) للتحقّق من الإصدار المتاح وتثبيت الحزمة المركزية:
 
 ```bash
 brew info --cask egovframedev
+brew install --cask egovframedev
+```
+
+إذا كانت الحزمة المركزية مثبّتة بالفعل، فقم بترقيتها بدلًا من إعادة تثبيتها:
+
+```bash
 brew upgrade --cask egovframedev
 ```
 
 - [الموقع الرسمي لـ eGovFrame](https://www.egovframe.go.kr/)
-- [تنزيلات بيئة التطوير](https://www.egovframe.go.kr/home/sub.do?menuNo=40)
 - [دليل توقيع الشيفرة](code-signing-guideline/code-signing-guideline.ar.md)
 - [المساهمة](contributing/CONTRIBUTING.ar.md)
 - [الأمان](security/SECURITY.ar.md)

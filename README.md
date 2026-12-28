@@ -10,25 +10,28 @@
 [![العربية](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/ar/outline.svg)](docs/README.ar.md)
 [![Français](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/fr/outline.svg)](docs/README.fr.md)
 
-Install the eGovFrame IDE on macOS using the [Homebrew Cask](https://formulae.brew.sh/cask/egovframedev). The versioned casks in this repository have been archived. You no longer need to add a tap.
+Install the eGovFrame IDE on macOS with the [Homebrew Cask](https://formulae.brew.sh/cask/egovframedev). This repository’s casks have been archived. The central cask requires neither `brew tap` nor `brew trust`.
+
+## Already installed from the old tap?
+
+Use `brew list --cask --versions` to check what is installed. `egovframedev-latest` and names starting with `egovframedev@` are separate casks. Upgrading `egovframedev` does not migrate them. For a specific version, look for a macOS DMG for your processor on the [official download page](https://www.egovframe.go.kr/home/sub.do?menuNo=107).
 
 ## Installation
 
-With [Homebrew](https://brew.sh/) installed, run:
-
-```bash
-brew install --cask egovframedev
-```
-
-To check the available version and upgrade an existing installation of this cask:
+With [Homebrew](https://brew.sh/) installed, check the available version and install the central cask:
 
 ```bash
 brew info --cask egovframedev
+brew install --cask egovframedev
+```
+
+If you already have the central cask, upgrade it instead:
+
+```bash
 brew upgrade --cask egovframedev
 ```
 
 - [eGovFrame website](https://www.egovframe.go.kr/)
-- [Development environment downloads](https://www.egovframe.go.kr/home/sub.do?menuNo=40)
 - [Code signing guide](docs/code-signing-guideline/code-signing-guideline.en.md)
 - [Contributing](docs/contributing/CONTRIBUTING.en.md)
 - [Security](docs/security/SECURITY.en.md)
