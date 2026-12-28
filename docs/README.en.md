@@ -50,7 +50,7 @@ The latest cask in this tap is named `egovframedev-latest`. Use that name explic
 Choose one of the available casks:
 
 ```bash
-brew install egovframedev@5.0.2
+brew install egovframedev@5.0.3
 brew install egovframedev@4.3.1
 brew install egovframedev@4.2.1
 brew install egovframedev@4.1.1

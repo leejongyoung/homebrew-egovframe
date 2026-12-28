@@ -50,7 +50,7 @@ brew install --cask egovframework/egovframe/egovframedev-latest
 필요한 버전의 명령 하나를 선택해 실행합니다.
 
 ```bash
-brew install egovframedev@5.0.2
+brew install egovframedev@5.0.3
 brew install egovframedev@4.3.1
 brew install egovframedev@4.2.1
 brew install egovframedev@4.1.1

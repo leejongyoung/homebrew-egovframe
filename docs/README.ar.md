@@ -50,7 +50,7 @@ brew install --cask egovframework/egovframe/egovframedev-latest
 اختر أحد الإصدارات المتاحة:
 
 ```bash
-brew install egovframedev@5.0.2
+brew install egovframedev@5.0.3
 brew install egovframedev@4.3.1
 brew install egovframedev@4.2.1
 brew install egovframedev@4.1.1

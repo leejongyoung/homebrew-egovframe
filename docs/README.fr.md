@@ -50,7 +50,7 @@ Le cask de la dernière version dans ce tap se nomme `egovframedev-latest`. Util
 Choisissez l'un des casks disponibles :
 
 ```bash
-brew install egovframedev@5.0.2
+brew install egovframedev@5.0.3
 brew install egovframedev@4.3.1
 brew install egovframedev@4.2.1
 brew install egovframedev@4.1.1

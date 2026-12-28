@@ -50,7 +50,7 @@ El cask de la última versión se llama `egovframedev-latest`. Utilice ese nombr
 Elija uno de los casks disponibles:
 
 ```bash
-brew install egovframedev@5.0.2
+brew install egovframedev@5.0.3
 brew install egovframedev@4.3.1
 brew install egovframedev@4.2.1
 brew install egovframedev@4.1.1

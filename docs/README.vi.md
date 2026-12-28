@@ -50,7 +50,7 @@ Cask cho phiên bản mới nhất trong tap này có tên là `egovframedev-lat
 Chọn một trong các phiên bản hiện có:
 
 ```bash
-brew install egovframedev@5.0.2
+brew install egovframedev@5.0.3
 brew install egovframedev@4.3.1
 brew install egovframedev@4.2.1
 brew install egovframedev@4.1.1
