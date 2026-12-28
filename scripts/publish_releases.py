@@ -4,7 +4,7 @@
 The reviewed versioned casks on work are the publication inventory. An initial .0 is
 eligible until superseded in its X.Y series. Beta/RC versions and other majors are
 never eligible. This is a maintenance-version policy, not a security certification.
-Obsolete GitHub Release records are removed; Git tags and commits are never deleted.
+Previously published Releases and Git tags remain available as historical records.
 """
 from __future__ import annotations
 
@@ -31,13 +31,13 @@ def eligible_versions(root: Path) -> list[str]:
         if key not in final or uc.vtuple(version) > uc.vtuple(final[key]):
             final[key] = version
     if not final:
-        raise ValueError("No eligible 3.x/4.x/5.x casks; refusing to publish or prune Releases")
+        raise ValueError("No eligible 3.x/4.x/5.x casks")
     return sorted(final.values(), key=uc.vtuple)
 
 
 def publication_plan(allowed: list[str], releases: list[dict], requested: str = "") -> dict:
     if not allowed:
-        raise ValueError("No eligible versions; refusing to prune Releases")
+        raise ValueError("No eligible versions")
     if requested and requested not in allowed:
         raise ValueError(f"{requested} is not a final maintained cask; allowed: {', '.join(allowed)}")
     desired = [requested] if requested else allowed
@@ -47,8 +47,6 @@ def publication_plan(allowed: list[str], releases: list[dict], requested: str = 
         "create": [v for v in desired if v not in existing],
         "promote": [v for v in desired if v in existing and
                     (existing[v].get("draft") or existing[v].get("prerelease"))],
-        "remove": [{"id": r["id"], "tag": r["tag_name"]} for r in releases
-                   if r["tag_name"] not in allowed],
     }
 
 
@@ -102,7 +100,6 @@ def publish(root: Path, repo: str, requested: str, ref: str, dry_run: bool) -> d
             print("Dry run: no Release, tag or commit was changed.")
             return plan
 
-        # Publish replacements before removing old Release records. Failure leaves old records intact.
         for version in plan["create"]:
             subprocess.run(["gh", "release", "create", version, "--repo", repo,
                             "--target", target, "--title", f"eGovFrame IDE {version}",
@@ -112,10 +109,6 @@ def publish(root: Path, repo: str, requested: str, ref: str, dry_run: bool) -> d
             subprocess.run(["gh", "release", "edit", version, "--repo", repo,
                             "--draft=false", "--prerelease=false", "--notes-file", str(notes[version])],
                            check=True)
-        for release in plan["remove"]:
-            # DELETE /releases/{id} does not remove the corresponding Git tag.
-            subprocess.run(["gh", "api", "--method", "DELETE",
-                            f"repos/{repo}/releases/{release['id']}"], check=True)
         remaining = list_releases(repo)
         published = [r["tag_name"] for r in remaining if r["tag_name"] in allowed
                      and not r.get("draft") and not r.get("prerelease")]

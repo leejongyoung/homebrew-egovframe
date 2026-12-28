@@ -46,8 +46,8 @@ def summarize(root: Path, added: list[str], removed: list[str]) -> dict:
         lines.append(f"Removed older patch casks of the same series: {', '.join(replaced)}")
         lines.append("")
     lines += ["Merging this publishes the GitHub Release for the new version (release.yml).", "",
-              "Check before merging: `gh workflow run update-casks.yml -f verify=<version>` "
-              "re-downloads the DMGs and compares the hashes."]
+              "Before merging, re-download the DMGs and compare hashes on this PR branch:"]
+    lines.extend(f"`gh workflow run update-casks.yml --ref {branch} -f verify={v}`" for v in final)
     return {"title": title, "branch": branch, "versions": final, "body": "\n".join(lines) + "\n"}
 
 

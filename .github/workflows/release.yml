@@ -1,7 +1,7 @@
 name: Release
 
 # Publish the final maintained patch of each available 3.x/4.x/5.x minor series.
-# Obsolete Release records are pruned; Git tags and commits are never deleted.
+# Earlier releases and tags remain available for reference.
 on:
   push:
     branches: [main, work]
@@ -21,7 +21,7 @@ on:
         type: string
         default: ""
       dry_run:
-        description: "Show the publication/pruning plan without changing Releases or tags"
+        description: "Show the publication plan without changing Releases or tags"
         type: boolean
         default: false
 
