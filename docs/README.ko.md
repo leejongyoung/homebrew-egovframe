@@ -16,7 +16,7 @@
 [![Français](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/fr/outline.svg)](README.fr.md)
 
 <!-- work-only:start -->
-> 이 fork는 [eGovFramework/homebrew-egovframe](https://github.com/eGovFramework/homebrew-egovframe)를 추적합니다. 이 fork에서 설치하려면 아래 명령의 `egovframework/egovframe`을 `leejongyoung/egovframe`으로 바꾸세요. 운영자 문서는 [유지 관리](../.github/MAINTENANCE.md)를 참고하세요.
+> 운영자 문서: [유지 관리](../.github/MAINTENANCE.md)
 <!-- work-only:end -->
 
 ## 소개
@@ -29,18 +29,12 @@ macOS용 전자정부 표준프레임워크 개발환경(IDE)을 설치하는 Ho
 
 ## 설치 방법
 
-### 공식 tap 추가
-
-[Homebrew](https://brew.sh/)를 설치한 뒤 최초 한 번 실행합니다.
-
-```bash
-brew tap egovframework/egovframe
-```
+[Homebrew](https://brew.sh/)에서 아래 명령 중 하나를 실행하세요. 전체 이름으로 설치하면 `brew tap`이나 `brew trust`를 따로 실행할 필요가 없으며, 탭 전체가 아닌 [선택한 Cask만 신뢰합니다](https://docs.brew.sh/Tap-Trust).
 
 ### 최신 버전 설치
 
 ```bash
-brew install --cask egovframework/egovframe/egovframedev-latest
+brew install --cask leejongyoung/egovframe/egovframedev-latest
 ```
 
 이 tap의 최신 버전 cask 이름은 `egovframedev-latest`입니다. 버전별 cask에서 버전 번호를 생략하는 방식이 아니라, 위 이름을 명시해 설치합니다.
@@ -50,21 +44,19 @@ brew install --cask egovframework/egovframe/egovframedev-latest
 필요한 버전의 명령 하나를 선택해 실행합니다.
 
 ```bash
-brew install egovframedev@5.0.2
-brew install egovframedev@4.3.1
-brew install egovframedev@4.2.1
-brew install egovframedev@4.1.1
-brew install egovframedev@4.0.0
-brew install egovframedev@3.10.0
+brew install --cask leejongyoung/egovframe/egovframedev@5.0.3
+brew install --cask leejongyoung/egovframe/egovframedev@4.3.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.2.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.1.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.0.0
+brew install --cask leejongyoung/egovframe/egovframedev@3.10.0
 ```
-
-위 명령은 공식 tap을 추가한 상태를 기준으로 합니다. 다른 tap에도 같은 이름의 cask가 있다면 `egovframework/egovframe/egovframedev@<버전>` 형식으로 원하는 버전의 전체 이름을 지정하세요.
 
 ### 최신 cask 업데이트
 
 ```bash
 brew update
-brew upgrade --cask egovframework/egovframe/egovframedev-latest
+brew upgrade --cask leejongyoung/egovframe/egovframedev-latest
 ```
 
 ## 지원 아키텍처와 앱 설치 경로

@@ -40,15 +40,12 @@ class PublicationPolicyTest(unittest.TestCase):
         self.add("5.0.2", "5.0.3-beta", "5.0.3-rc1")
         self.assertEqual(pr.eligible_versions(self.root), ["5.0.2"])
 
-    def test_obsolete_releases_are_pruned_but_existing_finals_are_retained(self):
-        releases = [{"id": 1, "tag_name": "5.0.0"}, {"id": 2, "tag_name": "5.0.1"},
-                    {"id": 3, "tag_name": "5.0.2"}, {"id": 4, "tag_name": "4.1.0"}]
-        plan = pr.publication_plan(["3.10.0", "4.1.1", "5.0.2"], releases)
-        self.assertEqual(plan["create"], ["3.10.0", "4.1.1"])
-        self.assertEqual(plan["remove"], [{"id": 1, "tag": "5.0.0"},
-                                          {"id": 2, "tag": "5.0.1"},
-                                          {"id": 4, "tag": "4.1.0"}])
+    def test_new_patch_publishes_without_retiring_earlier_releases(self):
+        releases = [{"id": 1, "tag_name": "5.0.2"}, {"id": 2, "tag_name": "4.3.1"}]
+        plan = pr.publication_plan(["4.3.1", "5.0.3"], releases)
+        self.assertEqual(plan["create"], ["5.0.3"])
         self.assertEqual(plan["promote"], [])
+        self.assertNotIn("remove", plan)
 
     def test_manual_backfill_cannot_bypass_final_policy(self):
         for requested in ("5.0.0", "5.0.1", "5.0.3-rc1", "6.0.0"):
@@ -64,7 +61,6 @@ class PublicationPolicyTest(unittest.TestCase):
         plan = pr.publication_plan(["5.0.2"], [{"id": 1, "tag_name": "5.0.2", "prerelease": True}])
         self.assertEqual(plan["create"], [])
         self.assertEqual(plan["promote"], ["5.0.2"])
-        self.assertEqual(plan["remove"], [])
 
     def test_empty_inventory_cannot_delete_every_release(self):
         with self.assertRaises(ValueError):

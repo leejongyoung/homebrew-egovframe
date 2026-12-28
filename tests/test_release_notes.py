@@ -21,11 +21,11 @@ class ReleaseNotesTest(unittest.TestCase):
         self.assertIn(f"eGovFrameDev-{version}-macOS-x86_64.dmg", notes)
         major_minor = ".".join(version.split(".")[:2])
         self.assertIn(f"/egovframework_v{major_minor}/2_DevelopmentEnvironment/eGovFrame-Dev/{version}/", notes)
-        self.assertIn(f"brew install egovframedev@{version}", notes)
+        self.assertIn(f"brew install --cask {rn.TAP}/egovframedev@{version}", notes)
 
     def test_latest_hint_only_for_the_latest_version(self):
         latest = uc.latest_version(REPO / "Casks")
-        self.assertIn("egovframedev-latest", rn.render(REPO, latest))
+        self.assertIn(f"brew install --cask {rn.TAP}/egovframedev-latest", rn.render(REPO, latest))
         notes = rn.render(REPO / "tests/fixtures", "4.3.1")
         self.assertIn("eGovFrameDev-4.3.1-Mac-AArch64.dmg", notes)
         self.assertNotIn("egovframedev-latest", notes)
@@ -43,7 +43,7 @@ class ReleaseNotesTest(unittest.TestCase):
                 self.assertIn(f"`{digest}`", notes)
                 self.assertIn("| Intel (x86_64) |", notes)
                 self.assertNotIn("| Apple Silicon", notes)
-                self.assertIn(f"brew install egovframedev@{version}", notes)
+                self.assertIn(f"brew install --cask {rn.TAP}/egovframedev@{version}", notes)
 
     def test_unknown_version_fails(self):
         with self.assertRaises(SystemExit):

@@ -1,8 +1,7 @@
 name: Update casks
 
 # Detects new eGovFrame IDE releases on egovframe.go.kr and opens a pull request into the default branch.
-# Nothing is merged automatically. A PR opened with GITHUB_TOKEN does not trigger ci.yml,
-# so this job runs the script tests plus readall/style/audit before opening the PR.
+# Bot-created PRs may require CI approval, so validate the generated casks before opening the PR.
 
 on:
   schedule:

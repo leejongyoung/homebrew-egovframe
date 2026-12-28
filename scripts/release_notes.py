@@ -21,8 +21,8 @@ import update_casks as uc  # noqa: E402
 
 ARCH_LABEL = {"arm": "Apple Silicon (ARM64)", "intel": "Intel (x86_64)"}
 def default_tap() -> str:
-    repo = os.environ.get("GITHUB_REPOSITORY", "eGovFramework/homebrew-egovframe")
-    return repo.lower().replace("/homebrew-", "/")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    return repo.lower().replace("/homebrew-", "/") if repo else uc.TAP
 
 
 TAP = os.environ.get("HOMEBREW_TAP") or default_tap()
@@ -67,10 +67,10 @@ def render(root: Path, version: str, historical: bool = False) -> str:
             "",
         ]
     else:
-        install = [f"brew tap {TAP}", f"brew install egovframedev@{version}"]
+        install = [f"brew install --cask {TAP}/egovframedev@{version}"]
         latest_file = casks / "egovframedev-latest.rb"
         if latest_file.exists() and uc.latest_version(casks) == version:
-            install.append("# or always the newest: brew install egovframedev-latest")
+            install.append(f"# or always the newest: brew install --cask {TAP}/egovframedev-latest")
         install_block = ["```bash", *install, "```", ""]
     return "\n".join([
         f"eGovFrame IDE **{version}** for macOS, as Homebrew cask `egovframedev@{version}`.",

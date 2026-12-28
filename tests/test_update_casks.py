@@ -132,7 +132,8 @@ class UpdateCasksTest(unittest.TestCase):
         for name, _label, style in uc.READMES:
             flat = f"{style}.svg"
             text = (self.tmp / name).read_text()
-            self.assertIn("brew install egovframedev@5.0.3\nbrew install egovframedev@4.3.1\n", text)
+            self.assertIn("brew install --cask leejongyoung/egovframe/egovframedev@5.0.3\n"
+                          "brew install --cask leejongyoung/egovframe/egovframedev@4.3.1\n", text)
             self.assertNotIn("egovframedev@5.0.2", text)
             self.assertIn(f"/badges/unversioned/{flat})", text)
             self.assertNotIn("/badges/5.0.2/", text)
@@ -144,7 +145,8 @@ class UpdateCasksTest(unittest.TestCase):
         self.maven.publish("5.0.3")
         self.run_update(page("5.0.3"))
         for name, _label, _style in uc.READMES:
-            self.assertIn("brew install egovframedev@5.0.3\n", (self.tmp / name).read_text(), name)
+            self.assertIn("brew install --cask leejongyoung/egovframe/egovframedev@5.0.3\n",
+                          (self.tmp / name).read_text(), name)
         self.assertFalse((self.tmp / "docs/README.md").exists())
 
     def test_root_readme_is_regenerated_with_the_update(self):
@@ -153,7 +155,8 @@ class UpdateCasksTest(unittest.TestCase):
         self.maven.publish("5.0.3")
         self.run_update(page("5.0.3"))
         root = (self.tmp / "README.md").read_text()
-        self.assertIn("brew install egovframedev@5.0.3\nbrew install egovframedev@4.3.1\n", root)
+        self.assertIn("brew install --cask leejongyoung/egovframe/egovframedev@5.0.3\n"
+                      "brew install --cask leejongyoung/egovframe/egovframedev@4.3.1\n", root)
         self.assertIn("/badges/unversioned/flat.svg)", root)
         self.assertIn("](docs/README.en.md)", root)
         config = sync_readme.load_config(self.tmp)
@@ -173,7 +176,8 @@ class UpdateCasksTest(unittest.TestCase):
         self.assertIn("egovframedev@5.1.0.rb", self.casks())
         self.assertIn('version "5.1.0"', (self.tmp / "Casks/egovframedev-latest.rb").read_text())
         readme = (self.tmp / "docs/README.en.md").read_text()
-        self.assertIn("brew install egovframedev@5.1.0\nbrew install egovframedev@5.0.2\n", readme)
+        self.assertIn("brew install --cask leejongyoung/egovframe/egovframedev@5.1.0\n"
+                      "brew install --cask leejongyoung/egovframe/egovframedev@5.0.2\n", readme)
 
     def test_release_without_both_dmgs_is_skipped_and_changes_nothing(self):
         self.maven.publish("5.0.3", arches=("arm",))

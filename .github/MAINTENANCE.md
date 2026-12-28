@@ -24,14 +24,14 @@ python3 -m unittest discover -s tests -v
 gh workflow run update-casks.yml -f verify=5.0.2
 ```
 
-A PR opened with `GITHUB_TOKEN` does not itself trigger another workflow. The update job therefore checks generated casks before opening the PR; normal CI also runs when a maintainer merges it.
-`GITHUB_TOKEN`으로 생성한 PR 자체는 후속 CI를 실행하지 않으므로 생성 작업에서 검사합니다. 관리자가 머지하면 일반 CI가 실행됩니다.
+CI for a bot-created PR may require approval. Verify a new version on its PR branch before merging: `gh workflow run update-casks.yml --ref auto/egovframedev-5.0.3 -f verify=5.0.3`.
+봇이 만든 PR은 CI 실행 승인이 필요할 수 있습니다. 병합 전에는 새 버전이 있는 PR 브랜치를 `--ref`로 지정해 검증합니다.
 
 ## GitHub Releases
 
-Merging a cask change into `work` triggers [release.yml](workflows/release.yml) (`scripts/publish_releases.py`). Only the final maintained version of each available 3.x, 4.x and 5.x minor series in `Casks/` is eligible for a GitHub Release (`5.0.2`, `4.3.1`, `4.2.1`, `4.1.1`, `4.0.0`, `3.10.0`). When a security/maintenance patch supersedes an initial `.0` or earlier patch in the same X.Y series, the superseded GitHub Release record is removed while its Git tag and commit remain intact.
+Merging cask changes into `work` triggers [release.yml](workflows/release.yml). Only the newest stable patch in each 3.x, 4.x and 5.x minor series is eligible for publication. Previous releases and tags remain available for reference, but their casks may no longer be installable from the current tap.
 
-`work`의 cask가 바뀌면 [release.yml](workflows/release.yml)(`scripts/publish_releases.py`)이 실행됩니다. 3.x·4.x·5.x 각 마이너 계열에서 현재 유지되는 최종 버전만 GitHub Release로 게시하며, 같은 X.Y 계열에서 후속 보안·유지보수 패치로 대체된 이전 Release 게시물은 제거하되 Git 태그와 커밋은 보존합니다.
+`work`의 Cask 변경 시 3.x·4.x·5.x의 각 마이너 계열에서 최신 정식 패치만 게시합니다. 과거 릴리스와 태그는 보존하지만 현재 tap에서 이전 패치의 설치 명령이 더 이상 동작하지 않을 수 있습니다.
 
 ```bash
 python3 scripts/publish_releases.py --dry-run

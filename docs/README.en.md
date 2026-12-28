@@ -16,7 +16,7 @@
 [![Français](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/fr/outline.svg)](README.fr.md)
 
 <!-- work-only:start -->
-> This fork tracks [eGovFramework/homebrew-egovframe](https://github.com/eGovFramework/homebrew-egovframe). To install from this fork, replace `egovframework/egovframe` with `leejongyoung/egovframe` in the commands below. Maintainer documentation: [Maintenance](../.github/MAINTENANCE.md).
+> Maintainer documentation: [Maintenance](../.github/MAINTENANCE.md).
 <!-- work-only:end -->
 
 ## About
@@ -29,18 +29,12 @@ Homebrew casks for the macOS eGovFrame development environment (IDE). Downloads 
 
 ## Installation
 
-### Add the official tap
-
-Install [Homebrew](https://brew.sh/) first, then add this tap once:
-
-```bash
-brew tap egovframework/egovframe
-```
+With [Homebrew](https://brew.sh/), run one of the fully qualified commands below. No separate `brew tap` or `brew trust` is needed: [only the selected cask is trusted](https://docs.brew.sh/Tap-Trust), not the whole tap.
 
 ### Install the latest release
 
 ```bash
-brew install --cask egovframework/egovframe/egovframedev-latest
+brew install --cask leejongyoung/egovframe/egovframedev-latest
 ```
 
 The latest cask in this tap is named `egovframedev-latest`. Use that name explicitly rather than treating a versioned cask as having an optional version suffix.
@@ -50,21 +44,19 @@ The latest cask in this tap is named `egovframedev-latest`. Use that name explic
 Choose one of the available casks:
 
 ```bash
-brew install egovframedev@5.0.2
-brew install egovframedev@4.3.1
-brew install egovframedev@4.2.1
-brew install egovframedev@4.1.1
-brew install egovframedev@4.0.0
-brew install egovframedev@3.10.0
+brew install --cask leejongyoung/egovframe/egovframedev@5.0.3
+brew install --cask leejongyoung/egovframe/egovframedev@4.3.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.2.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.1.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.0.0
+brew install --cask leejongyoung/egovframe/egovframedev@3.10.0
 ```
-
-These commands assume the official tap above. If another tap provides the same cask name, use the fully qualified form `egovframework/egovframe/egovframedev@<version>` with your chosen version.
 
 ### Update the latest cask
 
 ```bash
 brew update
-brew upgrade --cask egovframework/egovframe/egovframedev-latest
+brew upgrade --cask leejongyoung/egovframe/egovframedev-latest
 ```
 
 ## Architectures and application paths

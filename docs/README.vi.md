@@ -16,7 +16,7 @@
 [![Français](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/fr/outline.svg)](README.fr.md)
 
 <!-- work-only:start -->
-> Bản fork này theo dõi [eGovFramework/homebrew-egovframe](https://github.com/eGovFramework/homebrew-egovframe). Để cài đặt từ fork này, hãy thay `egovframework/egovframe` bằng `leejongyoung/egovframe` trong các lệnh bên dưới. Tài liệu vận hành: [Maintenance](../.github/MAINTENANCE.md).
+> Tài liệu vận hành: [Maintenance](../.github/MAINTENANCE.md).
 <!-- work-only:end -->
 
 ## Giới thiệu
@@ -29,18 +29,12 @@ Homebrew tap cung cấp các cask cho môi trường phát triển tích hợp (
 
 ## Cài đặt
 
-### Thêm tap chính thức
-
-Cài đặt [Homebrew](https://brew.sh/) trước, sau đó thêm tap này một lần:
-
-```bash
-brew tap egovframework/egovframe
-```
+Với [Homebrew](https://brew.sh/), hãy chạy một lệnh bên dưới với tên đầy đủ. Không cần chạy riêng `brew tap` hoặc `brew trust`: [chỉ cask đã chọn được tin cậy](https://docs.brew.sh/Tap-Trust), không phải toàn bộ tap.
 
 ### Cài đặt phiên bản mới nhất
 
 ```bash
-brew install --cask egovframework/egovframe/egovframedev-latest
+brew install --cask leejongyoung/egovframe/egovframedev-latest
 ```
 
 Cask cho phiên bản mới nhất trong tap này có tên là `egovframedev-latest`. Hãy chỉ định rõ tên này khi cài đặt.
@@ -50,21 +44,19 @@ Cask cho phiên bản mới nhất trong tap này có tên là `egovframedev-lat
 Chọn một trong các phiên bản hiện có:
 
 ```bash
-brew install egovframedev@5.0.2
-brew install egovframedev@4.3.1
-brew install egovframedev@4.2.1
-brew install egovframedev@4.1.1
-brew install egovframedev@4.0.0
-brew install egovframedev@3.10.0
+brew install --cask leejongyoung/egovframe/egovframedev@5.0.3
+brew install --cask leejongyoung/egovframe/egovframedev@4.3.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.2.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.1.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.0.0
+brew install --cask leejongyoung/egovframe/egovframedev@3.10.0
 ```
-
-Nếu một tap khác có cask trùng tên, hãy chỉ định tên đầy đủ theo dạng `egovframework/egovframe/egovframedev@<version>`.
 
 ### Cập nhật cask mới nhất
 
 ```bash
 brew update
-brew upgrade --cask egovframework/egovframe/egovframedev-latest
+brew upgrade --cask leejongyoung/egovframe/egovframedev-latest
 ```
 
 ## Kiến trúc hỗ trợ và đường dẫn ứng dụng

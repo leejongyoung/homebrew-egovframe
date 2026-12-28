@@ -16,7 +16,7 @@
 [![Français](https://raw.githubusercontent.com/leejongyoung/egovframe-badge/main/badges/lang/fr/outline.svg)](README.fr.md)
 
 <!-- work-only:start -->
-> يتتبع هذا المستودع الفرعي المستودع الرسمي [eGovFramework/homebrew-egovframe](https://github.com/eGovFramework/homebrew-egovframe). للتثبيت من هذا المستودع الفرعي، استبدل `egovframework/egovframe` بـ `leejongyoung/egovframe` في الأوامر أدناه. وثائق الصيانة: [Maintenance](../.github/MAINTENANCE.md).
+> وثائق الصيانة: [Maintenance](../.github/MAINTENANCE.md).
 <!-- work-only:end -->
 
 ## نبذة
@@ -29,18 +29,12 @@
 
 ## التثبيت
 
-### إضافة المستودع (Tap) الرسمي
-
-قم بتثبيت [Homebrew](https://brew.sh/) أولاً، ثم أضف هذا المستودع مرة واحدة:
-
-```bash
-brew tap egovframework/egovframe
-```
+مع [Homebrew](https://brew.sh/)، استخدم أحد الأوامر أدناه بالاسم الكامل. لا حاجة لتشغيل `brew tap` أو `brew trust` بشكل منفصل؛ [تُمنح الثقة للحزمة المختارة فقط](https://docs.brew.sh/Tap-Trust) وليس للمستودع بأكمله.
 
 ### تثبيت أحدث إصدار
 
 ```bash
-brew install --cask egovframework/egovframe/egovframedev-latest
+brew install --cask leejongyoung/egovframe/egovframedev-latest
 ```
 
 يحمل أحدث إصدار في هذا المستودع الاسم `egovframedev-latest`. استخدم هذا الاسم صراحةً عند التثبيت.
@@ -50,21 +44,19 @@ brew install --cask egovframework/egovframe/egovframedev-latest
 اختر أحد الإصدارات المتاحة:
 
 ```bash
-brew install egovframedev@5.0.2
-brew install egovframedev@4.3.1
-brew install egovframedev@4.2.1
-brew install egovframedev@4.1.1
-brew install egovframedev@4.0.0
-brew install egovframedev@3.10.0
+brew install --cask leejongyoung/egovframe/egovframedev@5.0.3
+brew install --cask leejongyoung/egovframe/egovframedev@4.3.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.2.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.1.1
+brew install --cask leejongyoung/egovframe/egovframedev@4.0.0
+brew install --cask leejongyoung/egovframe/egovframedev@3.10.0
 ```
-
-إذا كان هناك مستودع آخر يحتوي على حزمة بنفس الاسم، فاستخدم الاسم الكامل `egovframework/egovframe/egovframedev@<version>`.
 
 ### تحديث أحدث إصدار
 
 ```bash
 brew update
-brew upgrade --cask egovframework/egovframe/egovframedev-latest
+brew upgrade --cask leejongyoung/egovframe/egovframedev-latest
 ```
 
 ## المعماريات المدعومة ومسار التطبيق

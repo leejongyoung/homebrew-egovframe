@@ -48,7 +48,8 @@ CASK_NAME = re.compile(r'^cask "[^"]+" do', re.M)
 VERSION_LINE = re.compile(r'^(\s*)version "[^"]+"', re.M)
 SHA_BLOCK = re.compile(r'(\s*)sha256 arm:(\s+)"([0-9a-f]{64})",\n(\s+)intel:(\s+)"([0-9a-f]{64})"')
 URL_LINE = re.compile(r'^\s*url "([^"]+)"', re.M)
-INSTALL_LINE = re.compile(r"^brew install egovframedev@\S+$")
+TAP = "leejongyoung/egovframe"
+INSTALL_LINE = re.compile(r"^brew install (?:--cask [^ ]+/)?egovframedev@\S+$")
 BADGE_BLOCK = re.compile(r"(<!-- latest-badge:start -->\n)[^\n]*((?:\n[^\n]*)*?\n<!-- latest-badge:end -->)")
 READMES = (
     ("docs/README.en.md", "eGovFrame", "flat"),
@@ -198,7 +199,7 @@ def render_cask(template: str, name: str, version: str, sha: dict[str, str]) -> 
 
 
 def render_install_list(versions: list[str]) -> list[str]:
-    return [f"brew install egovframedev@{v}" for v in sorted(versions, key=vtuple, reverse=True)]
+    return [f"brew install --cask {TAP}/egovframedev@{v}" for v in sorted(versions, key=vtuple, reverse=True)]
 
 
 def rewrite_readme(text: str, versions: list[str], latest: str, badge_ver: str, korean: bool = False,
