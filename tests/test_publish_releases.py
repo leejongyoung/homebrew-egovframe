@@ -46,6 +46,15 @@ class PublicationPolicyTest(unittest.TestCase):
         self.assertEqual(plan["create"], ["5.0.3"])
         self.assertEqual(plan["promote"], [])
         self.assertNotIn("remove", plan)
+        self.assertEqual(plan["latest"], "5.0.3")
+
+    def test_backfill_keeps_latest_public_version_but_not_unpublished_versions(self):
+        allowed = ["3.10.0", "4.3.1", "5.0.3"]
+        releases = [{"tag_name": "4.3.1"}, {"tag_name": "5.0.3", "draft": True}]
+        plan = pr.publication_plan(allowed, releases, "3.10.0")
+        self.assertEqual(plan["latest"], "4.3.1")
+        self.assertEqual(pr.publication_plan(allowed, [], "3.10.0")["latest"], "3.10.0")
+        self.assertEqual(pr.publication_plan(allowed, releases, "5.0.3")["latest"], "5.0.3")
 
     def test_manual_backfill_cannot_bypass_final_policy(self):
         for requested in ("5.0.0", "5.0.1", "5.0.3-rc1", "6.0.0"):

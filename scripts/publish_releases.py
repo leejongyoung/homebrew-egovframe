@@ -41,12 +41,15 @@ def publication_plan(allowed: list[str], releases: list[dict], requested: str = 
     if requested and requested not in allowed:
         raise ValueError(f"{requested} is not a final maintained cask; allowed: {', '.join(allowed)}")
     desired = [requested] if requested else allowed
-    existing = {r["tag_name"]: r for r in releases}
+    existing = {r["tag_name"] for r in releases}
+    published = {r["tag_name"] for r in releases if not r.get("draft") and not r.get("prerelease")}
+    # A second list request immediately after publication can omit the new release.
+    latest = max((v for v in allowed if v in published or v in desired), key=uc.vtuple)
     return {
         "allowed": allowed,
         "create": [v for v in desired if v not in existing],
-        "promote": [v for v in desired if v in existing and
-                    (existing[v].get("draft") or existing[v].get("prerelease"))],
+        "promote": [v for v in desired if v in existing and v not in published],
+        "latest": latest,
     }
 
 
@@ -104,18 +107,14 @@ def publish(root: Path, repo: str, requested: str, ref: str, dry_run: bool) -> d
             subprocess.run(["gh", "release", "create", version, "--repo", repo,
                             "--target", target, "--title", f"eGovFrame IDE {version}",
                             "--notes-file", str(notes[version]),
-                            f"--latest={'true' if version == allowed[-1] else 'false'}"], check=True)
+                            f"--latest={'true' if version == plan['latest'] else 'false'}"], check=True)
         for version in plan["promote"]:
             subprocess.run(["gh", "release", "edit", version, "--repo", repo,
-                            "--draft=false", "--prerelease=false", "--notes-file", str(notes[version])],
-                           check=True)
-        remaining = list_releases(repo)
-        published = [r["tag_name"] for r in remaining if r["tag_name"] in allowed
-                     and not r.get("draft") and not r.get("prerelease")]
-        if published:
-            latest = max(published, key=uc.vtuple)
-            if current_latest_tag(repo) != latest:
-                subprocess.run(["gh", "release", "edit", latest, "--repo", repo, "--latest"], check=True)
+                            "--draft=false", "--prerelease=false", "--notes-file", str(notes[version]),
+                            f"--latest={'true' if version == plan['latest'] else 'false'}"], check=True)
+        latest = plan["latest"]
+        if latest not in notes and current_latest_tag(repo) != latest:
+            subprocess.run(["gh", "release", "edit", latest, "--repo", repo, "--latest"], check=True)
     return plan
 
 
